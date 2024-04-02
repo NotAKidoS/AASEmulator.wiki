@@ -29,6 +29,13 @@ ChilloutVR's Advanced Avatars system is built on top of a Legacy avatar implemen
   - This is to ensure older avatars use up-to-date animations for their locomotion, but also means **you are unable to alter these animations included with the CCK**, as the client will replace them.
   - To avoid this, make sure your animation clip name is unique to avoid the animation clip replacement.
 
+**Default Emote Behavior**
+- When an Emote is detected to be playing, the following will be done:
+  - Finger Tracking will be disabled
+  - `LeftHand` & `RightHand` layers will have their weight set to 0
+  - All IK (Desktop, HalfBody, FullBody) will be disabled
+  - Avatar will no longer have its head bone centered above the avatar root
+
 **Core Parameters:**
 - GestureLeft & GestureRight (Float)
 - Grounded (Bool)
