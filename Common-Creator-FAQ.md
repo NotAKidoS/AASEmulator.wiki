@@ -65,6 +65,13 @@ ChilloutVR's Advanced Avatars system is built on top of a Legacy avatar implemen
 - Bool - Packed into one byte (8-bits)
   - Using 1 to 8 bools only takes up one byte, any more and it'll take up another byte.
 
+## How do I use Advanced Tagging? What is Advanced Tagging?
+Advanced Tagging is a feature allowing you to use [content tags](https://docs.abinteractive.net/cck/content-tags/) on specific GameObjects on your avatar. Utilizing this feature means you **do not need** to tag your entire avatar with a tag when uploading, as long as all affected GameObjects are properly tagged and set up to fallback where necessary.
+
+You can target a specific GameObject to remove when the tag is blocked, and optionally a fallback GameObject to enable when the GameObject is destroyed.
+
+To use AASEmulator to debug Advanced Tagging, you can configure the allowed tags within the AASEmulatorCore component (AAS Emulator Control). Then once entering play mode and the avatar initializes, the advanced tagging will run.
+
 ## How do I use a custom animation controller on my avatar?
 To use a custom animation controller on your avatar, you must specify it within the `Animation Overrides` field on the `CVRAvatar` component under the `Avatar Customization` foldout. It must be an `Override Controller` that references your desired `Controller`.
 
