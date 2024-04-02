@@ -1,0 +1,98 @@
+This page is a compilation of commonly asked questions and answers relating to ChilloutVR avatar creation and AASEmulator.
+
+## What is AASEmulator?
+AASEmulator is a tool to help test your ChilloutVR avatar within the Unity Editor. It allows you to "emulate" certain functionality that you'd only be able to test within the ChilloutVR client for convenience.
+
+## How do I use AASEmulator?
+At the top of the Unity Editor, go to `Tools > Enable AAS Emulator`. This will create an `AAS Emulator Control` object within your scene that allows you to configure the tool. From here, you also have useful links and a version checker for convenience!
+
+Then, once entering play mode an `AASEmulatorRuntime` component will be added to your ChilloutVR avatars within the scene. This is your primary control over your avatar while testing in-editor.
+
+## What are good things to know about making Avatars within ChilloutVR?
+
+ChilloutVR's Advanced Avatars system is built on top of a Legacy avatar implementation, which means a lot of behavior is "bad" and not documented properly. There is a bunch of hardcoded behavior that you will have to learn to use.
+
+**Hardcoded layer names:**
+- `Locomotion/Emotes`
+  - Used to check for "Emote" in the name of playing animation clips. When an Emote is playing, all IK is disabled.
+- `LeftHand` & `RightHand`
+  - Layer weight is disabled when an Emote is detected or Finger Tracking is being used.
+- `Toggles`
+  - Layer is defined in the default CCK Animator Controller, but does not necessarily have a hardcoded purpose.
+
+**Hardcoded animation-clip names:**
+- `Emote` in Animation-Clip name
+  - When an animation is playing in the `Locomotion/Emotes` layer and has the string "Emote" in the name, all IK & Tracking will be disabled.
+- `LocSitting`
+  - When sitting in a chair with an override animation specified, your avatar will have the `LocSitting` animation clip replaced.
+- Anything within the default CCK will have animations replaced with ones provided by the client.
+  - This is to ensure older avatars use up-to-date animations for their locomotion, but also means **you are unable to alter these animations included with the CCK**, as the client will replace them.
+  - To avoid this, make sure your animation clip name is unique to avoid the animation clip replacement.
+
+**Core Parameters:**
+- GestureLeft & GestureRight (Float)
+- Grounded (Bool)
+- Crouching (Bool)
+- Prone (Bool)
+- Flying (Bool)
+- Sitting (Bool)
+- Swimming (Bool)
+- MovementX & MovementY (Float)
+- Emote (Float)
+- Toggle (Float)
+- CancelEmote (Trigger)
+
+**Hand Gesture Order:**
+- HandOpen, (-1f)
+- Neutral, (0f)
+- Fist, (0.01f to 1f, weighted by Controller Grip)
+- ThumbsUp, (2f)
+- HandGun, (3f)
+- Fingerpoint, (4f)
+- Victory, (5f)
+- RockNRoll (6f)
+
+**Total of 3200 Synced Bits for Avatar Advanced Settings (AAS)**
+- Float - Syncs as 32-bit
+- Int - Syncs as 32-bit
+- Bool - Packed into one byte (8-bits)
+  - Using 1 to 8 bools only takes up one byte, any more and it'll take up another byte.
+
+## How do I use a custom animation controller on my avatar?
+To use a custom animation controller on your avatar, you must specify it within the `Animation Overrides` field on the `CVRAvatar` component under the `Avatar Customization` foldout. It must be an `Override Controller` that references your desired `Controller`.
+
+### What about the Advanced Settings base/override controller fields?
+Those fields are editor-only, meaning they are not used in-game. They exist purely for the Autogeneration functionality of the Avatar Advanced Settings GUI, and will be used as the base when hitting the `Create Controller` button. (The `Attach Overrides` button just places the generated override controller in the `Animation Overrides` field mentioned above.)
+
+You are not required to use the Autogeneration functionality of the `CVRAvatar` component. If your workflow avoids the use of the autogen, look into [SimpleAAS](https://github.com/NotAKidOnSteam/SimpleAAS/tree/main), a tool to merge multiple controllers into one on upload.
+
+## Why won't my Emote work properly? What is considered an Emote?
+An emote is a special state in which your avatar will have all IK disabled, (Desktop/HalfBody/FullBody/Finger Tracking), to solely play an animation. This is most commonly used for making your avatar do dances or other animations that should take priority over your normal tracking.
+
+ChilloutVR will automatically detect any animation clip playing in the `Locomotion/Emotes` layer with the string `Emote` in the name somewhere as an emote state. For more control, you may also use the new `BodyControl` state behaviour to configure tracked limbs when entering/exiting your emote state.
+
+A common reason for an emote to not play properly is because the state is in the wrong layer and/or the animation **clip** is missing "Emote" in the name. Within the AASEmulatorRuntime GUI, under Avatar Info, the `Emote Status` field will let you know if the emulator detects an emote playing.
+
+## My changes revert when entering Play Mode!
+This has been a common issue when using the ChilloutVR CCK. The custom editor GUIs built for all the components don't properly mark themselves dirty when changes are made, so Unity does not save them when entering Play Mode.
+
+More recent versions of the ChilloutVR CCK have solved this issue for most commonly used components, so if you happen to get this issue regularly, make sure your CCK is up to date. To work around this issue, you can also make a change elsewhere in-scene, (easiest to just toggle the GameObject off/on), then force a save with `CTRL+S`.
+
+The issues are tracked in the following feedback posts:
+- [AAS Decides the animation Override is Missing Randomly](https://feedback.abinteractive.net/p/aas-decides-the-animation-override-is-missing-randomly)
+- [CCK scripts don't get marked dirty/serialize on change properly.](https://feedback.abinteractive.net/p/cck-scripts-don-t-get-marked-dirty-serialize-on-change-properly)
+
+## My avatar is stuck in a T-Pose!
+Ensure your avatar:
+- Rig is set to Humanoid.
+- Has a valid Avatar definition within the Animator component on the root of the avatar.
+- Has a valid override controller specified in the `Animation Overrides` field of the `CVRAvatar` component under the `Avatar Customization` foldout.
+  - If you just want to use the CCK default controller, it's fine to leave this blank.
+  - If you do specify a custom override controller, ensure that the override controller also links to your desired animator controller.
+- Has animations within the playing controller states.
+
+## I've got a question not answered here!
+Feel free to join the Alpha Blend Interactive [Discord Server](https://discord.com/invite/abi) to get help from other community members!
+
+The `#-general-avatars` & `#-advanced-settings` channels would be most appropriate for Avatar-related questions.
+
