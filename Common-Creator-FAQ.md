@@ -101,6 +101,13 @@ The issues are tracked in the following feedback posts:
 - [AAS Decides the animation Override is Missing Randomly](https://feedback.abinteractive.net/p/aas-decides-the-animation-override-is-missing-randomly)
 - [CCK scripts don't get marked dirty/serialize on change properly.](https://feedback.abinteractive.net/p/cck-scripts-don-t-get-marked-dirty-serialize-on-change-properly)
 
+## Why is there annoying CVR logos plastered on my Scene View?
+When associating an icon to a MonoBehaviour script; Unity will also use that icon to display a scene gizmo. All CCK components have the CVR logo associated with them for the perpose of providing an icon when drawn in the Inspector tab, with the side effect Unity will also automatically draw big scene gizmos with them.
+
+It is recommended you either disable 3D gizmos in the Scene View tab, or alternatively disable all `CVR` gizmo icons from the scene view at once using the provided CCK utility.
+
+At the top of the Unity window, find the `Alpha Blend Interactive` submenu. From there go to `Utilities -> Gizmo Icons -> Hide All` to disable or enable all CVR gizmo icons at once.
+
 ## My avatar is stuck in a T-Pose!
 Ensure your avatar:
 - Rig is set to Humanoid.
