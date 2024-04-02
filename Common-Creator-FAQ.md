@@ -65,6 +65,11 @@ ChilloutVR's Advanced Avatars system is built on top of a Legacy avatar implemen
 - Bool - Packed into one byte (8-bits)
   - Using 1 to 8 bools only takes up one byte, any more and it'll take up another byte.
 
+## How does ChilloutVR determine what parameters are Synced and what is Local?
+ChilloutVR will parse your animation controller parameters specified in the `Animation Overrides` field of the `CVRAvatar` component.
+
+Anything with a `#` or animated by your Animator (AAP) is considered a Local Parameter and will not sync/take up bit usage. Everything else will automatically be synced at a rate of 50hz when constantly changing, with a forced sync every 2.1s to ensure everything is proper across clients.
+
 ## How do I use Advanced Tagging? What is Advanced Tagging?
 Advanced Tagging is a feature allowing you to use [content tags](https://docs.abinteractive.net/cck/content-tags/) on specific GameObjects on your avatar. Utilizing this feature means you **do not need** to tag your entire avatar with a tag when uploading, as long as all affected GameObjects are properly tagged and set up to fallback where necessary.
 
