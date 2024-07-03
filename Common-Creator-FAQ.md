@@ -116,6 +116,7 @@ Ensure your avatar:
   - If you just want to use the CCK default controller, it's fine to leave this blank.
   - If you do specify a custom override controller, ensure that the override controller also links to your desired animator controller.
 - Has animations within the playing controller states.
+- Has the Animator component actually enabled prior to upload.
 
 ## I've got a question not answered here!
 Feel free to join the Alpha Blend Interactive [Discord Server](https://discord.com/invite/abi) to get help from other community members!
