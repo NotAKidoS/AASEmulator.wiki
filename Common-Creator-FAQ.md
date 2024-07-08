@@ -15,6 +15,7 @@ ChilloutVR's Advanced Avatars system is built on top of a Legacy avatar implemen
 **Hardcoded layer names:**
 - `Locomotion/Emotes`
   - Used to check for "Emote" in the name of playing animation clips. When an Emote is playing, all IK is disabled.
+  - When in FBT (hips & both feet specifically), this layers weight is set to 0 unless emoting, only for the local client.
 - `LeftHand` & `RightHand`
   - Layer weight is disabled when an Emote is detected or Finger Tracking is being used.
 - `Toggles`
@@ -23,8 +24,10 @@ ChilloutVR's Advanced Avatars system is built on top of a Legacy avatar implemen
 **Hardcoded animation-clip names:**
 - `Emote` in Animation-Clip name
   - When an animation is playing in the `Locomotion/Emotes` layer and has the string "Emote" in the name, all IK & Tracking will be disabled.
+  - If overriding a built-in Emote clip in your Overrides controller, that specific clips name will also be checked for within the `Locomotion/Emotes` layer
 - `LocSitting`
   - When sitting in a chair with an override animation specified, your avatar will have the `LocSitting` animation clip replaced.
+  - If you do not have the LocSitting animation clip in a state to replace you will not be affected by chairs with custom sitting animations defined.
 - Anything within the default CCK will have animations replaced with ones provided by the client.
   - This is to ensure older avatars use up-to-date animations for their locomotion, but also means **you are unable to alter these animations included with the CCK**, as the client will replace them.
   - To avoid this, make sure your animation clip name is unique to avoid the animation clip replacement.
@@ -33,21 +36,50 @@ ChilloutVR's Advanced Avatars system is built on top of a Legacy avatar implemen
 - When an Emote is detected to be playing, the following will be done:
   - Finger Tracking will be disabled
   - `LeftHand` & `RightHand` layers will have their weight set to 0
-  - All IK (Desktop, HalfBody, FullBody) will be disabled
+  - All IK (Desktop, HalfBody, FullBody, NetIK if on Remote) will be disabled
   - Avatar will no longer have its head bone centered above the avatar root
 
+**Animation Overrides:**
+You can use the Override Controller to quickly replace animation clips in the underlying controller without actually modifying that controller directly. It is not recommended to do this for face gestures though, as mentioned above, when an Emote is detected the LeftHand & RightHand layer weights are blended out. If you override the built-in gestures in the built-in controller, your face gestures will be reset to idle when emoting.
+
+The **Emotes & Toggles** page in the Quick Menu will also use your override animation clips names instead of the defaults if you override the built-in Emote1-8 and ToggleState1-8 animation clips.
+
 **Core Parameters:**
+Core Parameters (not AAS) support parameter type-mismatching. This means no matter what you set the parameter type as in your controller, the game will cast to that type. If you want to use Emote as a float, GestureLeft as an int, or Grounded as a trigger, the game will set them just fine.
+
+**Synced Core Parameters:**
 - GestureLeft & GestureRight (Float)
+ - -1f to 6f
+ - Can be set with SHFIT + number keys
+ - Mapping can be found on the [PlayerAPI](https://docs.abinteractive.net/cck/lua/api/player-api/#gesture-values) docs
 - Grounded (Bool)
 - Crouching (Bool)
 - Prone (Bool)
 - Flying (Bool)
 - Sitting (Bool)
-- Swimming (Bool)
+- Swimming (Bool) <-- **THIS IS AN AAS PARAMETER AS OF RIGHT NOW AND AS SUCH EATS 1 BIT**
 - MovementX & MovementY (Float)
-- Emote (Float)
-- Toggle (Float)
+ - -1f to 1f each axis
+- Emote (Int)
+ - 0 to 8, when set returns to 0 after 0.1s
+ - Can be triggered with number keys
+- Toggle (Int)
+ - 0 to 8
+ - Can be set with CTRL + number keys
 - CancelEmote (Trigger)
+ - Set when moving, otherwise is unset, so basically treated as a bool.
+
+**Local Core Parameters:**
+- IsLocal (Bool)
+- GestureLeftIdx & GestureRightIdx (Int)
+ - Floored int representation of GestureLeft/GestureRight
+- DistanceTo (Float)
+- VisemeLoudness (Float)
+ - 0f to 1f
+- VisemeIdx (Int) 
+ - 0 to 14
+ - When using Visemes mode for Lipsync, maps to Oculus Lipsync, otherwise is scrubbed from 0-14 based on VisemeLoudness
+ - Mapping can be found on the [PlayerAPI](https://docs.abinteractive.net/cck/lua/api/player-api/#viseme-index-values) docs
 
 **Hand Gesture Order:**
 - HandOpen, (-1f)
