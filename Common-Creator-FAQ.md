@@ -51,9 +51,9 @@ Core Parameters (not AAS) support parameter type-mismatching. This means no matt
 
 **Synced Core Parameters:**
 - GestureLeft & GestureRight (Float)
- - -1f to 6f
- - Can be set with SHFIT + number keys
- - Mapping can be found on the [PlayerAPI](https://docs.abinteractive.net/cck/lua/api/player-api/#gesture-values) docs
+  - -1f to 6f
+  - Can be set with SHFIT + number keys
+  - Mapping can be found on the [PlayerAPI](https://docs.abinteractive.net/cck/lua/api/player-api/#gesture-values) docs
 - Grounded (Bool)
 - Crouching (Bool)
 - Prone (Bool)
@@ -61,15 +61,15 @@ Core Parameters (not AAS) support parameter type-mismatching. This means no matt
 - Sitting (Bool)
 - Swimming (Bool) <-- **THIS IS AN AAS PARAMETER AS OF RIGHT NOW AND AS SUCH EATS 1 BIT**
 - MovementX & MovementY (Float)
- - -1f to 1f each axis
+  - -1f to 1f each axis
 - Emote (Int)
- - 0 to 8, when set returns to 0 after 0.1s
- - Can be triggered with number keys
+  - 0 to 8, when set returns to 0 after 0.1s
+  - Can be triggered with number keys
 - Toggle (Int)
- - 0 to 8
- - Can be set with CTRL + number keys
+  - 0 to 8
+  - Can be set with CTRL + number keys
 - CancelEmote (Trigger)
- - Set when moving, otherwise is unset, so basically treated as a bool.
+  - Set when moving, otherwise is unset, so basically treated as a bool.
 
 **Local Core Parameters:**
 - IsLocal (Bool)
@@ -77,11 +77,11 @@ Core Parameters (not AAS) support parameter type-mismatching. This means no matt
  - Floored int representation of GestureLeft/GestureRight
 - DistanceTo (Float)
 - VisemeLoudness (Float)
- - 0f to 1f
+  - 0f to 1f
 - VisemeIdx (Int) 
- - 0 to 14
- - When using Visemes mode for Lipsync, maps to Oculus Lipsync, otherwise is scrubbed from 0-14 based on VisemeLoudness
- - Mapping can be found on the [PlayerAPI](https://docs.abinteractive.net/cck/lua/api/player-api/#viseme-index-values) docs
+  - 0 to 14
+  - When using Visemes mode for Lipsync, maps to Oculus Lipsync, otherwise is scrubbed from 0-14 based on VisemeLoudness
+  - Mapping can be found on the [PlayerAPI](https://docs.abinteractive.net/cck/lua/api/player-api/#viseme-index-values) docs
 
 **Hand Gesture Order:**
 - HandOpen, (-1f)
