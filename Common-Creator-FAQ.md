@@ -49,6 +49,8 @@ The **Emotes & Toggles** page in the Quick Menu will also use your override anim
 
 Core Parameters (not AAS) support parameter type-mismatching. This means no matter what you set the parameter type as in your controller, the game will cast to that type. If you want to use Emote as a float, GestureLeft as an int, or Grounded as a trigger, the game will set them just fine.
 
+You can find the list of Core Parameters on the [PlayerAPI](https://docs.abinteractive.net/cck/lua/api/player-api/#core-parameters) docs.
+
 **Synced Core Parameters:**
 - GestureLeft & GestureRight (Float)
   - -1f to 6f
