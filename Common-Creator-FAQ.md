@@ -40,11 +40,13 @@ ChilloutVR's Advanced Avatars system is built on top of a Legacy avatar implemen
   - Avatar will no longer have its head bone centered above the avatar root
 
 **Animation Overrides:**
+
 You can use the Override Controller to quickly replace animation clips in the underlying controller without actually modifying that controller directly. It is not recommended to do this for face gestures though, as mentioned above, when an Emote is detected the LeftHand & RightHand layer weights are blended out. If you override the built-in gestures in the built-in controller, your face gestures will be reset to idle when emoting.
 
 The **Emotes & Toggles** page in the Quick Menu will also use your override animation clips names instead of the defaults if you override the built-in Emote1-8 and ToggleState1-8 animation clips.
 
 **Core Parameters:**
+
 Core Parameters (not AAS) support parameter type-mismatching. This means no matter what you set the parameter type as in your controller, the game will cast to that type. If you want to use Emote as a float, GestureLeft as an int, or Grounded as a trigger, the game will set them just fine.
 
 **Synced Core Parameters:**
