@@ -101,6 +101,51 @@ You can find the list of Core Parameters on the [PlayerAPI](https://docs.abinter
 - Bool - Packed into one byte (8-bits)
   - Using 1 to 8 bools only takes up one byte, any more and it'll take up another byte.
 
+**Available Shader Globals**
+`CVRTime (vec4)`
+> x: System Time Seconds
+> y: UTC Seconds
+> z: DayOfYear
+> w: Isleapyear (0,1)
+
+`CVRGlobalParams1 (vec4)`
+> x: Ping
+> y: Players in instance
+> z: LeftControllerBattery
+> w: RightControllerBattery
+
+`CVRGlobalParams2 (vec4)`
+> x: FullbodyActive (0,1)
+> y: LeftFootBattery
+> z: RightFootBattery
+> w: HipBattery
+
+`CVRRenderingCam (float)`
+> 0: Normal Camera
+> 1: Portable Camera
+> 2: CVRMirror Camera
+
+Below are undocumented in any changelogs, so assume may change at any time:
+
+**Nameplates:**
+- `CVRIsUsingVr (0,1)`
+- `CVRPlayerUpVector (vec3)`
+- `CVRQuickMenuOpen (0,1)`
+- `CVRMainMenuOpen (0,1)`
+
+**World Transition System:**
+- `_CVR_Transition_Color_1 (rgb01 as vec3)`
+- `_CVR_Transition_Color_2 (rgb01 as vec3)`
+- `_CVR_Transition_Color_3 (rgb01 as vec3)`
+- `_CVR_Transition_Progress_1 (float)`
+- `_CVR_Transition_Progress_2 (float)`
+- `_CVR_Transition_Progress_3 (float)`
+- `_CVR_Transition_Progress_4 (float)`
+> None: 0 steps
+> Fade to Black: 1 step
+> Classic: 3 steps
+> Digitize: 2 steps
+
 ## How does ChilloutVR determine what parameters are Synced and what is Local?
 ChilloutVR will parse your animation controller parameters specified in the `Animation Overrides` field of the `CVRAvatar` component.
 
