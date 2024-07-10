@@ -102,6 +102,7 @@ You can find the list of Core Parameters on the [PlayerAPI](https://docs.abinter
   - Using 1 to 8 bools only takes up one byte, any more and it'll take up another byte.
 
 **Available Shader Globals**
+
 `CVRTime (vec4)`
 > x: System Time Seconds
 > y: UTC Seconds
