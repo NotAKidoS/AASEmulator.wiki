@@ -20,6 +20,8 @@ ChilloutVR's Advanced Avatars system is built on top of a Legacy avatar implemen
   - Layer weight is disabled when an Emote is detected or Finger Tracking is being used.
 - `Toggles`
   - Layer is defined in the default CCK Animator Controller, but does not necessarily have a hardcoded purpose.
+- `IKPose`
+  - Layer weight is expected to be 0f on upload. During VRIK calibration, layer weight is set to 1f and animator is force-updated to calibrate VRIKs rest pose to pose provided by this layer.
 
 **Hardcoded animation-clip names:**
 - `Emote` in Animation-Clip name
